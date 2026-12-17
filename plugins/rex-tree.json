@@ -1,0 +1,27 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-tree",
+  "name": "Rex-tree",
+  "description": "A live file tree for Claude Code and Codex in a Rex pane: git status, and a shimmer on the files they read and edit.",
+  "type": "integration",
+  "repository": "https://github.com/travelingflwr/rex-tree",
+  "author": {
+    "name": "travelingflwr",
+    "github": "travelingflwr"
+  },
+  "license": "MIT",
+  "tags": [
+    "file-tree",
+    "claude-code",
+    "codex",
+    "git",
+    "agents"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "install": {
+    "command": "curl -fsSL https://raw.githubusercontent.com/travelingflwr/rex-tree/main/install.sh | sh"
+  }
+}
