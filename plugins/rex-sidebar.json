@@ -1,0 +1,27 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-sidebar",
+  "name": "Rex Sidebar",
+  "description": "Right-hand workspace pane beside coding agents for Git changes, GitHub PR reviews and checks, subagent progress, scripts, and task logs.",
+  "type": "integration",
+  "repository": "https://github.com/HanryYu/rex-sidebar",
+  "author": {
+    "name": "Henry Han",
+    "github": "HanryYu"
+  },
+  "license": "MIT",
+  "tags": [
+    "agents",
+    "sidebar",
+    "git",
+    "pull-requests",
+    "subagents",
+    "tasks"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "install": {
+    "command": "git clone https://github.com/HanryYu/rex-sidebar.git && cd rex-sidebar && python3 install.py install"
+  }
+}
