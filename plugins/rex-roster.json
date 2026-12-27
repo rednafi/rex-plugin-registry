@@ -1,0 +1,29 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-roster",
+  "name": "Rex Roster",
+  "description": "A small floating list of every pane in every session: which coding agents are working, which one needs you, and what else is running.",
+  "type": "action",
+  "repository": "https://github.com/wekkit/rex-roster",
+  "author": {
+    "name": "Keith Chia",
+    "github": "wekkit"
+  },
+  "license": "MIT",
+  "tags": [
+    "agents",
+    "status",
+    "sessions",
+    "panes",
+    "navigation",
+    "sidebar"
+  ],
+  "platforms": [
+    "macos"
+  ],
+  "minRexVersion": "1.1",
+  "install": {
+    "command": "git clone https://github.com/wekkit/rex-roster ~/.config/rex/plugins/rex-roster",
+    "config": "require(\"plugins.rex-roster\").setup()"
+  }
+}
