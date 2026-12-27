@@ -1,0 +1,30 @@
+{
+  "$schema": "https://bedirhangull.github.io/rex-plugin-registry/plugin.schema.json",
+  "id": "rex-kanban",
+  "name": "rex-kanban",
+  "description": "Terminal board where agents ask and wait for your answer, with approval rules proved in Bend.",
+  "type": "action",
+  "repository": "https://github.com/audreyt/rex-kanban",
+  "author": {
+    "name": "Audrey Tang",
+    "github": "audreyt"
+  },
+  "license": "CC0-1.0",
+  "tags": [
+    "kanban",
+    "approvals",
+    "agents",
+    "terminal",
+    "formal-verification"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "minRexVersion": "1.1",
+  "install": {
+    "command": "git clone https://github.com/audreyt/rex-kanban ~/.local/src/rex-kanban && sh ~/.local/src/rex-kanban/install.sh",
+    "config": "dofile(os.getenv(\"HOME\") .. \"/.local/share/rex-kanban/rex-kanban.lua\")",
+    "run": "rex do rex_kanban"
+  }
+}
