@@ -73,6 +73,7 @@ The full rules are in [`schema/plugin.schema.json`](schema/plugin.schema.json). 
 | `events` | A Lua script that keeps running and reacts to events with `rex.on`. |
 | `keymap` | Key bindings, key sequences and modes. |
 | `theme` | Colors for the terminal or the app. |
+| `block` | A custom pane defined with `rex.block_type` and loaded with `rex.plugin`. Custom blocks are still experimental in Rex, so a Rex update can break them. |
 | `integration` | A program, CLI tool or agent skill that talks to Rex, for example through the program status and resume protocols. |
 
 ## How plugins are installed

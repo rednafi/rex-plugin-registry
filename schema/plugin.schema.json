@@ -33,7 +33,7 @@
     },
     "type": {
       "description": "What kind of plugin this is. See README for what each type means.",
-      "enum": ["action", "script", "events", "keymap", "theme", "integration"]
+      "enum": ["action", "script", "events", "keymap", "theme", "block", "integration"]
     },
     "repository": {
       "description": "Public GitHub repository that holds the plugin.",

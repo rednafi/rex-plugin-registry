@@ -40,13 +40,14 @@ body:
     attributes:
       label: Type
       description: |
-        action: custom actions loaded from init.lua. script: run once with `rex do`. events: a script that keeps running and reacts with `rex.on`. keymap: key bindings and modes. theme: colors. integration: a program or tool that talks to Rex.
+        action: custom actions loaded from init.lua. script: run once with `rex do`. events: a script that keeps running and reacts with `rex.on`. keymap: key bindings and modes. theme: colors. block: a custom pane added with `rex.block_type`; experimental in Rex, so a Rex update can break it. integration: a program or tool that talks to Rex.
       options:
         - action
         - script
         - events
         - keymap
         - theme
+        - block
         - integration
     validations:
       required: true
@@ -127,7 +128,7 @@ body:
     id: install-run
     attributes:
       label: Run command
-      description: For scripts started with `rex do`.
+      description: For scripts started with `rex do`, or the command that opens a block.
       placeholder: rex do ~/.config/rex/plugins/pwd-labels/pwd-labels.lua --all
   - type: checkboxes
     id: checks

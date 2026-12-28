@@ -38,6 +38,7 @@ Rex has no plugin manager of its own and no plugin format. A plugin is Lua that 
 | A set of key bindings, sequences or modes | `keymap` | Loaded from `init.lua` with `require`. Uses `rex.bind`. |
 | Something that runs once and exits | `script` | A Lua file run with `rex do file.lua`. |
 | Something that keeps running and reacts to what happens | `events` | A Lua file run with `rex do file.lua`. Uses `rex.on`. |
+| A pane that draws its own content and can be split, resized or floated | `block` | Loaded from `init.lua` with `rex.plugin`. Defined with `rex.block_type`. Custom blocks are still experimental in Rex, so a Rex update can break them. |
 | A program, CLI tool or agent skill that talks to Rex | `integration` | Its own thing. It uses the `rex` CLI, the server API, or the [program status](https://www.superlogical.com/rex/docs/build/program-status.md) and [resume](https://www.superlogical.com/rex/docs/build/program-resume.md) protocols. |
 | Colors | `theme` | Check the docs first. When this guide was written, `rex.set` covered resume rules only, so there may be no supported way to ship a theme yet. |
 
@@ -338,7 +339,7 @@ One plugin per pull request, with only that file in it. A plugin that needs a re
 | `id` | yes | 2 to 40 characters: lowercase letters, digits, single hyphens. It must match the file name, and it is the folder name people install into. |
 | `name` | yes | 2 to 48 characters. |
 | `description` | yes | One sentence, 16 to 160 characters. Say what it does. No marketing, no emoji. |
-| `type` | yes | `action`, `script`, `events`, `keymap`, `theme` or `integration`. |
+| `type` | yes | `action`, `script`, `events`, `keymap`, `theme`, `block` or `integration`. |
 | `repository` | yes | `https://github.com/owner/repo`, with no trailing slash or `.git`. |
 | `author` | yes | `name`, and optionally `github`, the username without the `@`. |
 | `license` | yes | SPDX identifier. |
@@ -352,6 +353,8 @@ One plugin per pull request, with only that file in it. A plugin that needs a re
 No other fields are allowed. Stars and dates are filled in when the registry is published, so leave them out. [`schema/plugin.schema.json`](schema/plugin.schema.json) is the full rule set. If this table and the schema disagree, the schema is right.
 
 For a script or events plugin, `install.command` fetches the file and `install.run` is the `rex do` line. Leave `config` out.
+
+For a block, `install.config` is the Lua that registers it, and `install.run` can be the command that opens it, such as `rex block new com.you.my-block`. rexpkg installs a block only from a recipe.
 
 ### Installable with rexpkg
 
